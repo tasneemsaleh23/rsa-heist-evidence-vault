@@ -1,16 +1,12 @@
 <div align="center">
 
-# The RSA Heist — Digital Evidence Vault
+# 🔐 The RSA Heist — Digital Evidence Vault
 
 **Zero-dependency, pure-Python forensic evidence vault & interactive RSA cryptanalysis lab.**
 
-[[https://github.com/tasneemsaleh23/rsa-heist-evidence-vault/actions/workflows/ci.yml/badge.svg]](https://github.com/tasneemsaleh23/rsa-heist-evidence-vault/actions/workflows/ci.yml)
-[https://img.shields.io/badge/Python-3.8%2B-14452f?style=for-the-badge&logo=python&logoColor=white]
-[https://img.shields.io/badge/Dependencies-Stdlib%20Only-1b4332?style=for-the-badge]
-[https://img.shields.io/badge/Tests-14%2F14%20Passing-2d6a4f?style=for-the-badge]
-[https://img.shields.io/badge/License-MIT-40916c?style=for-the-badge]
+<kbd>Python 3.8+</kbd>   <kbd>Zero Dependencies (Stdlib Only)</kbd>   <kbd>Tests: 14 / 14 Passing</kbd>   <kbd>MIT License</kbd>   [<kbd>GitHub Actions CI</kbd>](https://github.com/tasneemsaleh23/rsa-heist-evidence-vault/actions/workflows/ci.yml)
 
-[Interface Preview](#interface-preview) · [Architecture](#system-architecture) · [Attack Lab](#attack-lab-4-challenges) · [Benchmarks](#verified-benchmarks) · [Quick Start](#quick-start) · [Team](#team)
+[Overview](#overview) · [Interface Preview](#interface-preview) · [Architecture](#system-architecture) · [Attack Lab](#attack-lab-4-challenges) · [Benchmarks](#verified-benchmarks) · [Quick Start](#quick-start) · [Team](#team)
 
 </div>
 
@@ -21,21 +17,21 @@
 **The RSA Heist** models an end-to-end cybercrime evidence handoff between an investigative journalist and a forensic investigator. Every cryptographic primitive—40-round Miller-Rabin primality testing, Extended GCD, RSA-OAEP (`SHA-256` + `MGF1`), ChaCha20 (RFC 8439), HMAC-SHA256, CRT decryption acceleration, and full-bundle digital signatures—is implemented **from scratch in pure Python** with zero third-party packages.
 
 ### What Makes It Stand Out
-* **Tamper-Evident `.vault` Bundles:** Signs the canonical JSON of metadata, filename, timestamp, SHA-256 digest, and ciphertext—even renaming a file triggers immediate rejection.
-* **Hybrid vs. Pure RSA Benchmarking:** Compares **ChaCha20-HMAC + RSA-OAEP** against **Chunked RSA-OAEP** with user-configurable payload sizes and iterations.
-* **CRT Acceleration (Garner's Formula):** Precomputes $d_p, d_q, q_{\text{inv}}$ for **~3x–3.5x faster** decryption.
-* **Glass-Box Attack Lab:** Four live cryptanalysis demonstrations showing exact Bézout coefficients, CRT broadcasts, Continued Fractions convergents, and Fermat steps.
-* **Key Security Auditor:** Flags weak modulus sizes, small $e$, Wiener-bound violations, and close primes $\vert{}p - q\vert{}$.
+* 🛡️ **Tamper-Evident `.vault` Bundles:** Signs the canonical JSON of metadata, filename, timestamp, SHA-256 digest, and ciphertext—even renaming a file triggers immediate rejection.
+* ⚡ **Hybrid vs. Pure RSA Benchmarking:** Compares **ChaCha20-HMAC + RSA-OAEP** against **Chunked RSA-OAEP** with user-configurable payload sizes and iterations.
+* 🚀 **CRT Acceleration (Garner's Formula):** Precomputes $d_p, d_q, q_{\text{inv}}$ for **~3x–3.5x faster** decryption.
+* 🔬 **Glass-Box Attack Lab:** Four live cryptanalysis demonstrations showing exact Bézout coefficients, CRT broadcasts, Continued Fractions convergents, and Fermat steps.
+* 🔍 **Key Security Auditor:** Flags weak modulus sizes, small $e$, Wiener-bound violations, and close primes $\vert{}p - q\vert{}$.
 
 ---
 
 ## Interface Preview
 
-> Capture two screenshots from `http://127.0.0.1:8000` and drop them into `docs/screenshots/`.
 
-| Light Mode — Modern Editorial Tech | Dark Mode — Cyber-Emerald |
-| :---: | :---: |
-| [docs/screenshots/light-home.png] | [docs/screenshots/dark-home.png] |
+<p align="center">
+  <img src="https://github.com/tasneemsaleh23/rsa-heist-evidence-vault/blob/main/docs/screenshots/light-home.png?raw=true" alt="Light Mode Home" width="48%" />
+  <img src="https://github.com/tasneemsaleh23/rsa-heist-evidence-vault/blob/main/docs/screenshots/dark-home.png?raw=true" alt="Dark Mode Home" width="48%" />
+</p>
 
 ---
 
