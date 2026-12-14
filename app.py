@@ -1522,6 +1522,9 @@ class VaultHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("127.0.0.1", 8000), VaultHandler)
-    print("Server running at http://127.0.0.1:8000 (Press Ctrl+C to stop)")
+    import os
+    port = int(os.environ.get("PORT", 8000))
+    host = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+    server = HTTPServer((host, port), VaultHandler)
+    print(f"Server running at http://{host}:{port} (Press Ctrl+C to stop)")
     server.serve_forever()
