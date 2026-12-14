@@ -1,18 +1,18 @@
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 # The RSA Heist — Digital Evidence Vault
 
 **Zero-dependency, pure-Python forensic evidence vault & interactive RSA cryptanalysis lab.**
 
-[RSA Heist CI](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Ftasneemsaleh23%2Frsa-heist-evidence-vault%2Factions%2Fworkflows%2Fci.yml)
-
-
-
-
+[[https://github.com/tasneemsaleh23/rsa-heist-evidence-vault/actions/workflows/ci.yml/badge.svg]](https://github.com/tasneemsaleh23/rsa-heist-evidence-vault/actions/workflows/ci.yml)
+[https://img.shields.io/badge/Python-3.8%2B-14452f?style=for-the-badge&logo=python&logoColor=white]
+[https://img.shields.io/badge/Dependencies-Stdlib%20Only-1b4332?style=for-the-badge]
+[https://img.shields.io/badge/Tests-14%2F14%20Passing-2d6a4f?style=for-the-badge]
+[https://img.shields.io/badge/License-MIT-40916c?style=for-the-badge]
 
 [Interface Preview](#interface-preview) · [Architecture](#system-architecture) · [Attack Lab](#attack-lab-4-challenges) · [Benchmarks](#verified-benchmarks) · [Quick Start](#quick-start) · [Team](#team)
 
-&lt;/div&gt;
+</div>
 
 ---
 
@@ -25,7 +25,7 @@
 * **Hybrid vs. Pure RSA Benchmarking:** Compares **ChaCha20-HMAC + RSA-OAEP** against **Chunked RSA-OAEP** with user-configurable payload sizes and iterations.
 * **CRT Acceleration (Garner's Formula):** Precomputes $d_p, d_q, q_{\text{inv}}$ for **~3x–3.5x faster** decryption.
 * **Glass-Box Attack Lab:** Four live cryptanalysis demonstrations showing exact Bézout coefficients, CRT broadcasts, Continued Fractions convergents, and Fermat steps.
-* **Key Security Auditor:** Flags weak modulus sizes, small $e$, Wiener-bound violations, and close primes $|p - q|$.
+* **Key Security Auditor:** Flags weak modulus sizes, small $e$, Wiener-bound violations, and close primes $\vert{}p - q\vert{}$.
 
 ---
 
@@ -35,7 +35,7 @@
 
 | Light Mode — Modern Editorial Tech | Dark Mode — Cyber-Emerald |
 | :---: | :---: |
-|  |  |
+| [docs/screenshots/light-home.png] | [docs/screenshots/dark-home.png] |
 
 ---
 
@@ -75,7 +75,7 @@ flowchart LR
 | **2A** | **Small Public Exponent** | $e = 3$ with no padding ($M^3 < n$) | Exact integer cube root recovery |
 | **2B** | **Håstad's Broadcast** | Same unpadded $M$ sent to 3 recipients ($e = 3$) | CRT combination across $(n_1, n_2, n_3)$ + cube root |
 | **3** | **Wiener's Attack** | Small private exponent $d < \frac{1}{3} n^{1/4}$ | Continued fraction expansion & convergents table |
-| **4** | **Fermat Factorization** | Close primes where $\|p - q\|$ is small | Step-by-step $a^2 - n = b^2$ factorization |
+| **4** | **Fermat Factorization** | Close primes where $\Vert{}p - q\Vert{}$ is small | Step-by-step $a^2 - n = b^2$ factorization |
 
 ---
 
@@ -108,8 +108,8 @@ python3 app.py
 
 Open **`http://127.0.0.1:8000`** in your browser.
 
-&lt;details&gt;
-&lt;summary&gt;&lt;strong&gt;CLI Usage &amp; Repository Structure&lt;/strong&gt;&lt;/summary&gt;
+<details>
+<summary><strong>CLI Usage & Repository Structure</strong></summary>
 
 ```powershell
 python cli.py keygen --bits 1024 --out keys.json
@@ -134,7 +134,7 @@ rsa-heist-evidence-vault/
 └── .gitignore                  # Ignore rules
 ```
 
-&lt;/details&gt;
+</details>
 
 ---
 
