@@ -364,6 +364,192 @@ HTML_PAGE = """<!DOCTYPE html>
   .bar-fill.crt { background: var(--sage); }
   .bar-fill.chunked { background: #64748b; color: #fff !important; }
 
+  /* ATTACK LAB INTERACTIVE VISUALIZATIONS */
+  .atk-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .atk-mitigation {
+    font-size: 0.84rem; margin-bottom: 14px; color: var(--text-muted);
+    padding: 10px 14px; border-radius: 11px;
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-left: 3px solid var(--sage);
+  }
+  .atk-controls {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 14px; padding: 10px 12px; border-radius: 12px;
+    background: var(--surface-solid); border: 1px solid var(--border);
+  }
+  .atk-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.16s ease;
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+  }
+  .atk-btn:hover { border-color: var(--sage); color: var(--sage); transform: translateY(-1px); }
+  .atk-btn-primary { background: var(--forest); color: #fff; border-color: transparent; }
+  :root[data-theme="dark"] .atk-btn-primary { color: #04130f; font-weight: 700; }
+  .atk-btn-primary:hover { background: var(--forest-hover); color: #fff; }
+  :root[data-theme="dark"] .atk-btn-primary:hover { color: #04130f; }
+  .atk-step-counter {
+    margin-left: auto; font-size: 0.78rem; font-weight: 700; color: var(--sage);
+    background: var(--sage-soft); border: 1px solid var(--sage-border);
+    padding: 4px 11px; border-radius: 999px;
+  }
+
+  /* Flow stages & nodes */
+  .atk-flow { display: flex; flex-direction: column; gap: 0; }
+  .atk-stage {
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0.24; transform: translateY(6px);
+  }
+  .atk-stage.atk-visible { opacity: 1; transform: translateY(0); }
+  .atk-stage.atk-active {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px var(--sage-soft), var(--shadow-sm);
+    animation: atkPulseIn 0.38s ease;
+  }
+  .atk-stage.atk-success {
+    border-color: var(--ok-border);
+    background: var(--ok-soft);
+  }
+  @keyframes atkPulseIn {
+    0% { transform: translateY(6px) scale(0.99); }
+    60% { transform: translateY(-2px) scale(1.005); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .atk-stage-head {
+    display: flex; align-items: center; gap: 9px; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .atk-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 9px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+    background: var(--sage-soft); color: var(--sage); border: 1px solid var(--sage-border);
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .atk-badge-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+  .atk-badge-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .atk-badge-err { background: var(--err-soft); color: var(--err); border-color: var(--err-border); }
+  .atk-stage-title { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+  .atk-stage-body { font-size: 0.83rem; color: var(--text-muted); }
+
+  .atk-connector {
+    display: flex; align-items: center; justify-content: center;
+    height: 22px; color: var(--sage); font-size: 0.9rem; font-weight: 700;
+    opacity: 0.25; transition: opacity 0.3s ease;
+  }
+  .atk-connector.atk-visible { opacity: 1; }
+
+  .atk-branch-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .atk-branch-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .atk-node {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px 13px;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .atk-node-warn { background: var(--warn-soft); border-color: var(--warn-border); }
+  .atk-node-err { background: var(--err-soft); border-color: var(--err-border); }
+  .atk-node-ok { background: var(--ok-soft); border-color: var(--ok-border); }
+  .atk-node-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-subtle); margin-bottom: 3px; }
+  .atk-node-val { font-size: 0.82rem; color: var(--text); word-break: break-all; }
+
+  .atk-eq-box {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--surface-soft); border: 1px solid var(--sage-border);
+    border-radius: 10px; padding: 8px 12px; margin-top: 8px;
+    font-size: 0.82rem; color: var(--text);
+  }
+  .atk-recover-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: var(--surface-solid); border: 1px solid var(--ok-border);
+    border-radius: 10px; padding: 10px 14px; margin-top: 6px;
+  }
+  .atk-recover-msg {
+    font-size: 0.94rem; font-weight: 700; color: var(--ok); word-break: break-word;
+  }
+
+  /* Comparison bars for Small Exponent & Hastad */
+  .atk-compare-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .atk-compare-row { display: flex; flex-direction: column; gap: 3px; }
+  .atk-compare-label { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--text); }
+  .atk-compare-track {
+    height: 22px; border-radius: 8px; background: var(--surface-soft);
+    border: 1px solid var(--border); overflow: hidden; position: relative;
+  }
+  .atk-compare-fill {
+    height: 100%; border-radius: 7px; display: flex; align-items: center;
+    padding: 0 9px; font-size: 0.73rem; font-weight: 700;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+  .atk-fill-sage { background: var(--sage); color: #fff; }
+  :root[data-theme="dark"] .atk-fill-sage { color: #04130f; }
+  .atk-fill-forest { background: var(--forest); color: #fff; }
+  :root[data-theme="dark"] .atk-fill-forest { color: #04130f; }
+  .atk-fill-err { background: var(--err); color: #fff; }
+  :root[data-theme="dark"] .atk-fill-err { color: #1b0505; }
+  .atk-fill-ok { background: var(--ok); color: #fff; }
+  :root[data-theme="dark"] .atk-fill-ok { color: #04130f; }
+
+  /* Wiener Convergents interactive table */
+  .atk-table-wrap { overflow-x: auto; margin-top: 10px; }
+  table.atk-conv-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  table.atk-conv-table th, table.atk-conv-table td {
+    border: 1px solid var(--border); padding: 7px 10px; text-align: left;
+    transition: background-color 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+  }
+  table.atk-conv-table th { background: var(--surface-soft); font-weight: 700; color: var(--text); }
+  table.atk-conv-table tr.atk-row-pending { opacity: 0.42; }
+  table.atk-conv-table tr.atk-row-reject { background: var(--err-soft); color: var(--err); }
+  table.atk-conv-table tr.atk-row-skip { background: var(--surface-soft); color: var(--text-subtle); }
+  table.atk-conv-table tr.atk-row-match {
+    background: var(--ok-soft); color: var(--ok); font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--ok);
+  }
+  table.atk-conv-table tr.atk-row-current { outline: 2px solid var(--sage); outline-offset: -2px; }
+
+  /* Fermat difference-of-squares visual */
+  .atk-fermat-grid {
+    display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: center; margin-top: 10px;
+  }
+  .atk-fermat-svg {
+    width: 100%; max-width: 190px; display: block; margin: 0 auto;
+  }
+  .atk-timeline {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .atk-tick {
+    padding: 5px 10px; border-radius: 8px; font-size: 0.76rem;
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+  }
+  .atk-tick-hit {
+    background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); font-weight: 700;
+  }
+
+  /* Collapsible Raw JSON */
+  details.atk-raw {
+    margin-top: 14px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--surface-solid);
+    overflow: hidden;
+  }
+  details.atk-raw > summary {
+    padding: 9px 14px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+    color: var(--text-muted); user-select: none; list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  details.atk-raw > summary::-webkit-details-marker { display: none; }
+  details.atk-raw > summary:hover { color: var(--sage); background: var(--surface-soft); }
+  details.atk-raw[open] > summary { border-bottom: 1px solid var(--border); color: var(--text); }
+  details.atk-raw pre.c-pre { margin: 0; border: none; border-radius: 0; max-height: 320px; }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .atk-branch-2, .atk-branch-3, .atk-fermat-grid { grid-template-columns: 1fr; }
+    .atk-step-counter { margin-left: 0; }
+  }
+
   @media (max-width: 960px) {
     .hero, .hero-cards-3, .overview-grid-4, .attack-intro-grid, .pipeline-3, .grid-2, .grid-3 { grid-template-columns: 1fr; }
     .nav-inner { flex-wrap: wrap; }
@@ -1195,21 +1381,629 @@ function tamperSigBox() {
   verifyStandalone();
 }
 
-/* --- ATTACKS --- */
+/* --- ATTACKS: INTERACTIVE STEP-BY-STEP VISUALIZERS --- */
+const atkState = {};
+
+function atkEsc(val) {
+  return String(val === undefined || val === null ? '' : val)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function atkStopTimer(targetId) {
+  if (atkState[targetId] && atkState[targetId].timer) {
+    clearInterval(atkState[targetId].timer);
+    atkState[targetId].timer = null;
+  }
+}
+
+function atkUpdatePlayBtn(targetId) {
+  const btn = document.getElementById(targetId + '-play-btn');
+  if (!btn || !atkState[targetId]) return;
+  btn.innerHTML = atkState[targetId].timer ? '&#9208; Pause' : '&#9654; Play Step-by-Step';
+}
+
+function atkApplyStep(targetId, step) {
+  const st = atkState[targetId];
+  if (!st) return;
+  const clamped = Math.max(0, Math.min(st.maxStep, step));
+  st.step = clamped;
+
+  const root = document.getElementById(targetId);
+  if (!root) return;
+
+  const counter = document.getElementById(targetId + '-counter');
+  if (counter) counter.textContent = `Step ${clamped} / ${st.maxStep}`;
+
+  root.querySelectorAll('[data-atk-step]').forEach(el => {
+    const s = parseInt(el.getAttribute('data-atk-step'), 10);
+    el.classList.toggle('atk-visible', s <= clamped);
+    el.classList.toggle('atk-active', s === clamped);
+  });
+
+  if (st.kind === 'wiener') {
+    const convRows = root.querySelectorAll('tr[data-conv-step]');
+    const base = st.convBaseStep || 3;
+    convRows.forEach(tr => {
+      const rs = parseInt(tr.getAttribute('data-conv-step'), 10);
+      const isMatch = tr.getAttribute('data-conv-match') === '1';
+      const isSkip = tr.getAttribute('data-conv-skip') === '1';
+      tr.classList.remove('atk-row-pending', 'atk-row-reject', 'atk-row-skip', 'atk-row-match', 'atk-row-current');
+      if (clamped < base + rs - 1) {
+        tr.classList.add('atk-row-pending');
+      } else {
+        if (isMatch) tr.classList.add('atk-row-match');
+        else if (isSkip) tr.classList.add('atk-row-skip');
+        else tr.classList.add('atk-row-reject');
+        if (clamped === base + rs - 1) {
+          tr.classList.add('atk-row-current');
+          if (typeof tr.scrollIntoView === 'function') {
+            tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      }
+    });
+  }
+}
+
+function atkNextStep(targetId) {
+  const st = atkState[targetId];
+  if (!st) return;
+  atkStopTimer(targetId);
+  atkUpdatePlayBtn(targetId);
+  atkApplyStep(targetId, st.step >= st.maxStep ? st.maxStep : st.step + 1);
+}
+
+function atkShowAll(targetId) {
+  const st = atkState[targetId];
+  if (!st) return;
+  atkStopTimer(targetId);
+  atkUpdatePlayBtn(targetId);
+  atkApplyStep(targetId, st.maxStep);
+}
+
+function atkReset(targetId) {
+  const st = atkState[targetId];
+  if (!st) return;
+  atkStopTimer(targetId);
+  atkUpdatePlayBtn(targetId);
+  atkApplyStep(targetId, 1);
+}
+
+function atkPlayToggle(targetId) {
+  const st = atkState[targetId];
+  if (!st) return;
+  if (st.timer) {
+    atkStopTimer(targetId);
+    atkUpdatePlayBtn(targetId);
+    return;
+  }
+  if (st.step >= st.maxStep) {
+    atkApplyStep(targetId, 0);
+  }
+  const delay = st.kind === 'wiener' ? 520 : 1050;
+  st.timer = setInterval(() => {
+    if (st.step >= st.maxStep) {
+      atkStopTimer(targetId);
+      atkUpdatePlayBtn(targetId);
+      return;
+    }
+    atkApplyStep(targetId, st.step + 1);
+  }, delay);
+  atkUpdatePlayBtn(targetId);
+}
+
+function atkControlsHtml(targetId, maxStep) {
+  return `<div class="atk-controls">
+    <button type="button" class="atk-btn atk-btn-primary" id="${targetId}-play-btn" onclick="atkPlayToggle('${targetId}')">&#9654; Play Step-by-Step</button>
+    <button type="button" class="atk-btn" onclick="atkNextStep('${targetId}')">Next Step &rarr;</button>
+    <button type="button" class="atk-btn" onclick="atkShowAll('${targetId}')">Show All</button>
+    <button type="button" class="atk-btn" onclick="atkReset('${targetId}')">&#8634; Reset</button>
+    <span class="atk-step-counter mono" id="${targetId}-counter">Step 1 / ${maxStep}</span>
+  </div>`;
+}
+
+function atkRawJsonHtml(out) {
+  return `<details class="atk-raw">
+    <summary><span>Raw Technical JSON</span><span>&#9662;</span></summary>
+    <pre class="c-pre mono">${atkEsc(JSON.stringify(out, null, 2))}</pre>
+  </details>`;
+}
+
+function atkShellHtml(out, targetId, maxStep, bodyHtml) {
+  return `<div class="ed-subcard">
+    <div class="atk-header">
+      <strong>${atkEsc(out.challenge)}</strong>
+      <span class="status-pill ${out.success ? 'status-ok' : 'status-err'}">${out.success ? 'EXPLOIT SUCCEEDED' : 'FAILED'}</span>
+    </div>
+    <div class="atk-mitigation"><strong>Mitigation:</strong> ${atkEsc(out.mitigation)}</div>
+    ${atkControlsHtml(targetId, maxStep)}
+    ${bodyHtml}
+    ${atkRawJsonHtml(out)}
+  </div>`;
+}
+
+function renderCommonModulusVisual(out, targetId) {
+  const v = out.visual || {};
+  const t = out.trace || {};
+  const a = v.bezout_a !== undefined ? v.bezout_a : t.bezout_a;
+  const b = v.bezout_b !== undefined ? v.bezout_b : t.bezout_b;
+  const e1 = v.e1 !== undefined ? v.e1 : 'e1';
+  const e2 = v.e2 !== undefined ? v.e2 : 'e2';
+  const aNeg = Number(a) < 0;
+  const bNeg = Number(b) < 0;
+  const eqResult = v.equation_check !== undefined ? v.equation_check : 1;
+
+  const body = `<div class="atk-flow">
+    <div class="atk-stage" data-atk-step="1">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 1</span>
+        <span class="atk-stage-title">Same Plaintext M Broadcast Under Shared Modulus n</span>
+      </div>
+      <div class="atk-stage-body">
+        Sender encrypts <span class="mono">M = "${atkEsc(out.original_message)}"</span> (${atkEsc(v.m_bits || '?')}-bit) with the <strong>exact same modulus</strong> <span class="mono">n</span> (${atkEsc(v.n_bits || '?')}-bit: <span class="mono">${atkEsc(v.n_preview || '')}</span>) to two recipients:
+        <div class="atk-branch-2">
+          <div class="atk-node">
+            <div class="atk-node-label">Recipient 1 &bull; e1 = ${atkEsc(e1)}</div>
+            <div class="atk-node-val mono"><strong>C1 = M<sup>${atkEsc(e1)}</sup> mod n</strong><br/>${atkEsc(v.c1_preview || '')}</div>
+          </div>
+          <div class="atk-node">
+            <div class="atk-node-label">Recipient 2 &bull; e2 = ${atkEsc(e2)}</div>
+            <div class="atk-node-val mono"><strong>C2 = M<sup>${atkEsc(e2)}</sup> mod n</strong><br/>${atkEsc(v.c2_preview || '')}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="2">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="2">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 2</span>
+        <span class="atk-stage-title">Extended GCD Finds B&eacute;zout Coefficients (a, b)</span>
+      </div>
+      <div class="atk-stage-body">
+        Because <span class="mono">gcd(${atkEsc(e1)}, ${atkEsc(e2)}) = ${atkEsc(t.gcd_e1_e2 || 1)}</span>, the attacker solves <span class="mono">a&middot;e1 + b&middot;e2 = 1</span> using zero private keys:
+        <div class="atk-eq-box mono">
+          <span>(${atkEsc(a)}) &times; (${atkEsc(e1)}) + (${atkEsc(b)}) &times; (${atkEsc(e2)}) =</span>
+          <span class="status-pill status-ok">${atkEsc(eqResult)}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="3">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="3">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-warn">Step 3</span>
+        <span class="atk-stage-title">Invert the Negative Exponent via Modular Inverse</span>
+      </div>
+      <div class="atk-stage-body">
+        One B&eacute;zout coefficient is negative, so we invert its ciphertext modulo <span class="mono">n</span> before raising to <span class="mono">|exp|</span>:
+        <div class="atk-branch-2">
+          <div class="atk-node ${aNeg ? 'atk-node-warn' : ''}">
+            <div class="atk-node-label">${aNeg ? 'Negative &rarr; Inverted!' : 'Positive &rarr; Direct'}</div>
+            <div class="atk-node-val mono">a = ${atkEsc(a)} &rarr; ${aNeg ? `<strong>(C1<sup>-1</sup> mod n)<sup>${atkEsc(Math.abs(Number(a)))}</sup></strong>` : `C1<sup>${atkEsc(a)}</sup> mod n`}</div>
+          </div>
+          <div class="atk-node ${bNeg ? 'atk-node-warn' : ''}">
+            <div class="atk-node-label">${bNeg ? 'Negative &rarr; Inverted!' : 'Positive &rarr; Direct'}</div>
+            <div class="atk-node-val mono">b = ${atkEsc(b)} &rarr; ${bNeg ? `<strong>(C2<sup>-1</sup> mod n)<sup>${atkEsc(Math.abs(Number(b)))}</sup></strong>` : `C2<sup>${atkEsc(b)}</sup> mod n`}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="4">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="4">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 4</span>
+        <span class="atk-stage-title">Combine Ciphertexts Algebraically</span>
+      </div>
+      <div class="atk-stage-body">
+        <div class="atk-eq-box mono">
+          C1<sup>a</sup> &middot; C2<sup>b</sup> &equiv; M<sup>a&middot;e1 + b&middot;e2</sup> &equiv; M<sup>1</sup> (mod n)
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="5">&darr;</div>
+
+    <div class="atk-stage atk-success" data-atk-step="5">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-ok">Step 5 &bull; Recovered</span>
+        <span class="atk-stage-title">Plaintext M Recovered Without Any Private Key</span>
+      </div>
+      <div class="atk-recover-banner">
+        <span class="atk-recover-msg mono">"${atkEsc(out.recovered_message)}"</span>
+        <span class="status-pill status-ok">Matches Original</span>
+      </div>
+    </div>
+  </div>`;
+
+  return { html: atkShellHtml(out, targetId, 5, body), maxStep: 5, kind: 'common_modulus' };
+}
+
+function renderSmallExponentVisual(out, targetId) {
+  const v = out.visual || {};
+  const m3Bits = v.m_cubed_bits || 0;
+  const nBits = v.n_bits || out.n_bits || 1024;
+  const m3Pct = Math.max(8, Math.min(100, (m3Bits / Math.max(1, nBits)) * 100));
+
+  const body = `<div class="atk-flow">
+    <div class="atk-stage" data-atk-step="1">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 1</span>
+        <span class="atk-stage-title">Short Unpadded Message M</span>
+      </div>
+      <div class="atk-stage-body">
+        Message <span class="mono">"${atkEsc(out.original_message)}"</span> is converted directly to an integer (${atkEsc(v.m_bits || '?')}-bit: <span class="mono">${atkEsc(v.m_int_preview || '')}</span>) with <strong>no OAEP padding</strong> and tiny exponent <span class="mono">e = ${atkEsc(out.e || 3)}</span>.
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="2">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="2">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-warn">Step 2</span>
+        <span class="atk-stage-title">Cube Without Modular Wrap-Around (M<sup>3</sup> &lt; n)</span>
+      </div>
+      <div class="atk-stage-body">
+        Because <span class="mono">M<sup>3</sup></span> is far smaller than <span class="mono">n</span>, taking <span class="mono">mod n</span> does nothing &mdash; so <span class="mono">C = M<sup>3</sup></span> over the ordinary integers!
+        <div class="atk-compare-wrap">
+          <div class="atk-compare-row">
+            <div class="atk-compare-label"><span>M<sup>3</sup> size</span><span class="mono">${atkEsc(m3Bits)} bits</span></div>
+            <div class="atk-compare-track"><div class="atk-compare-fill atk-fill-err" style="width:${m3Pct.toFixed(1)}%">${atkEsc(v.ratio_pct !== undefined ? v.ratio_pct : m3Pct.toFixed(1))}% of n</div></div>
+          </div>
+          <div class="atk-compare-row">
+            <div class="atk-compare-label"><span>Modulus n size</span><span class="mono">${atkEsc(nBits)} bits</span></div>
+            <div class="atk-compare-track"><div class="atk-compare-fill atk-fill-forest" style="width:100%">Never wraps around!</div></div>
+          </div>
+        </div>
+        <div class="atk-eq-box mono" style="margin-top:10px;">C = M<sup>3</sup> = ${atkEsc(v.c_preview || '')}</div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="3">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="3">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 3</span>
+        <span class="atk-stage-title">Exact Integer Cube Root: cbrt(C)</span>
+      </div>
+      <div class="atk-stage-body">
+        No factoring or private key needed &mdash; a simple binary-search integer root computes <span class="mono">M = &sup3;&radic;C = ${atkEsc(v.m_int_preview || '')}</span> instantly.
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="4">&darr;</div>
+
+    <div class="atk-stage atk-success" data-atk-step="4">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-ok">Step 4 &bull; Recovered</span>
+        <span class="atk-stage-title">Plaintext Recovered &amp; Why OAEP Stops This</span>
+      </div>
+      <div class="atk-recover-banner">
+        <span class="atk-recover-msg mono">"${atkEsc(out.recovered_message)}"</span>
+        <span class="status-pill status-ok">Exact Cube Root</span>
+      </div>
+      <div style="margin-top:9px; font-size:0.8rem; color:var(--text-muted);">
+        <span class="atk-badge atk-badge-ok" style="margin-right:6px;">OAEP Defense</span>
+        Randomized OAEP padding expands <span class="mono">M</span> close to modulus width so <span class="mono">M<sub>padded</sub><sup>3</sup> &gt;&gt; n</span>, forcing modular wrap-around and defeating direct cube roots.
+      </div>
+    </div>
+  </div>`;
+
+  return { html: atkShellHtml(out, targetId, 4, body), maxStep: 4, kind: 'small_exponent' };
+}
+
+function renderHastadVisual(out, targetId) {
+  const v = out.visual || {};
+  const t = out.trace || {};
+  const recipients = v.recipients || [
+    { id: 1, n_bits: 512, n_preview: '', c_preview: '', exceeds: true },
+    { id: 2, n_bits: 512, n_preview: '', c_preview: '', exceeds: true },
+    { id: 3, n_bits: 512, n_preview: '', c_preview: '', exceeds: true },
+  ];
+  const m3Bits = v.m_cubed_bits || 0;
+  const n1Bits = recipients[0] ? recipients[0].n_bits : 512;
+  const nProdBits = v.n_prod_bits || t.combined_modulus_N_bits || 1536;
+  const m3Pct = Math.max(10, Math.min(100, (m3Bits / Math.max(1, nProdBits)) * 100));
+  const n1Pct = Math.max(10, Math.min(100, (n1Bits / Math.max(1, nProdBits)) * 100));
+
+  const recCards = recipients.map(r => `<div class="atk-node">
+    <div class="atk-node-label">Recipient ${atkEsc(r.id)} (${atkEsc(r.n_bits)}-bit)</div>
+    <div class="atk-node-val mono">
+      <strong>n${atkEsc(r.id)}:</strong> ${atkEsc(r.n_preview)}<br/>
+      <strong>C${atkEsc(r.id)}:</strong> ${atkEsc(r.c_preview)}
+    </div>
+  </div>`).join('');
+
+  const body = `<div class="atk-flow">
+    <div class="atk-stage" data-atk-step="1">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 1</span>
+        <span class="atk-stage-title">3-Recipient Broadcast Fan-Out (Same M, e = ${atkEsc(v.e || 3)})</span>
+      </div>
+      <div class="atk-stage-body">
+        The same unpadded message <span class="mono">M</span> (${atkEsc(v.m_bits || '?')}-bit) is sent to three recipients with distinct moduli <span class="mono">n1, n2, n3</span>:
+        <div class="atk-branch-3">${recCards}</div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="2">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="2">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-err">Step 2</span>
+        <span class="atk-stage-title">Single Cube Root Fails (M<sup>3</sup> &gt; n<sub>i</sub>)</span>
+      </div>
+      <div class="atk-stage-body">
+        Unlike Challenge 2A, here <span class="mono">M<sup>3</sup></span> is <strong>${atkEsc(m3Bits)} bits</strong> &mdash; larger than any single modulus <span class="mono">n<sub>i</sub></span> (${atkEsc(n1Bits)} bits). Each ciphertext wrapped around modulo <span class="mono">n<sub>i</sub></span>, so taking <span class="mono">cbrt(C<sub>i</sub>)</span> individually fails.
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="3">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="3">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-warn">Step 3</span>
+        <span class="atk-stage-title">CRT Merge Funnel &rarr; C<sub>combined</sub> mod (n1&middot;n2&middot;n3)</span>
+      </div>
+      <div class="atk-stage-body">
+        Chinese Remainder Theorem fuses all 3 congruences into one ciphertext modulo <span class="mono">N = n1&middot;n2&middot;n3</span> (${atkEsc(nProdBits)} bits), where <span class="mono">M<sup>3</sup> &lt; N</span> holds again:
+        <div class="atk-compare-wrap">
+          <div class="atk-compare-row">
+            <div class="atk-compare-label"><span>Single modulus n<sub>1</sub></span><span class="mono">${atkEsc(n1Bits)} bits (too small!)</span></div>
+            <div class="atk-compare-track"><div class="atk-compare-fill atk-fill-err" style="width:${n1Pct.toFixed(1)}%">n<sub>i</sub> &lt; M<sup>3</sup></div></div>
+          </div>
+          <div class="atk-compare-row">
+            <div class="atk-compare-label"><span>Message cubed M<sup>3</sup></span><span class="mono">${atkEsc(m3Bits)} bits</span></div>
+            <div class="atk-compare-track"><div class="atk-compare-fill atk-fill-sage" style="width:${m3Pct.toFixed(1)}%">Fits inside N!</div></div>
+          </div>
+          <div class="atk-compare-row">
+            <div class="atk-compare-label"><span>Combined N = n1&middot;n2&middot;n3</span><span class="mono">${atkEsc(nProdBits)} bits</span></div>
+            <div class="atk-compare-track"><div class="atk-compare-fill atk-fill-forest" style="width:100%">C<sub>combined</sub> = M<sup>3</sup> over &Zopf;</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="4">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="4">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 4</span>
+        <span class="atk-stage-title">Exact Integer Cube Root on C<sub>combined</sub></span>
+      </div>
+      <div class="atk-stage-body">
+        <span class="status-pill status-ok" style="margin-right:8px;">Exact Root Found: ${atkEsc(t.exact_cube_root_found)}</span>
+        Computing <span class="mono">&sup3;&radic;C<sub>combined</sub></span> directly extracts <span class="mono">M</span>.
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="5">&darr;</div>
+
+    <div class="atk-stage atk-success" data-atk-step="5">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-ok">Step 5 &bull; Recovered</span>
+        <span class="atk-stage-title">Broadcast Plaintext M Recovered</span>
+      </div>
+      <div class="atk-recover-banner">
+        <span class="atk-recover-msg mono">"${atkEsc(out.recovered_message)}"</span>
+        <span class="status-pill status-ok">Matches Original</span>
+      </div>
+    </div>
+  </div>`;
+
+  return { html: atkShellHtml(out, targetId, 5, body), maxStep: 5, kind: 'hastad' };
+}
+
+function renderWienerVisual(out, targetId) {
+  const v = out.visual || {};
+  const t = out.trace || {};
+  const cf = t.continued_fraction_prefix || [];
+  const rows = t.convergents_tested || [];
+  const convBaseStep = 3;
+  const finalStep = convBaseStep + rows.length;
+
+  const cfHtml = cf.map(x => `<span class="atk-tick mono">${atkEsc(x)}</span>`).join('');
+  const rowHtml = rows.map((r, idx) => {
+    const isMatch = String(r.status).indexOf('MATCH!') !== -1;
+    const isSkip = String(r.status).indexOf('SKIPPED') !== -1;
+    return `<tr data-conv-step="${idx + 1}" data-conv-match="${isMatch ? '1' : '0'}" data-conv-skip="${isSkip ? '1' : '0'}">
+      <td class="mono">${atkEsc(r.step)}</td>
+      <td class="mono">${atkEsc(r.k)}</td>
+      <td class="mono">${atkEsc(r.d_cand)}</td>
+      <td>${isMatch ? '&#9989; ' : (isSkip ? '&#9898; ' : '&#10060; ')}${atkEsc(r.status)}</td>
+    </tr>`;
+  }).join('');
+
+  const body = `<div class="atk-flow">
+    <div class="atk-stage" data-atk-step="1">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 1</span>
+        <span class="atk-stage-title">Public Key (e, n) With Dangerously Small Private d</span>
+      </div>
+      <div class="atk-stage-body">
+        <div class="atk-branch-2">
+          <div class="atk-node">
+            <div class="atk-node-label">Public Key (${atkEsc(v.n_bits || '?')}-bit)</div>
+            <div class="atk-node-val mono"><strong>e:</strong> ${atkEsc(v.e_preview || '')}<br/><strong>n:</strong> ${atkEsc(v.n_preview || '')}</div>
+          </div>
+          <div class="atk-node atk-node-warn">
+            <div class="atk-node-label">Wiener Bound Triggered</div>
+            <div class="atk-node-val mono">d &lt; (1/3)n<sup>1/4</sup> &approx; ${atkEsc(v.wiener_bound_preview || '?')}<br/><strong>Actual d bits:</strong> ${atkEsc(v.d_bits || '?')} bits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="2">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="2">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 2</span>
+        <span class="atk-stage-title">Continued Fraction Expansion CF(e/n)</span>
+      </div>
+      <div class="atk-stage-body">
+        Expanding <span class="mono">e/n</span> (${atkEsc(t.total_cf_terms || cf.length)} total terms; first ${atkEsc(cf.length)} shown):
+        <div class="atk-timeline">${cfHtml}${t.total_cf_terms > cf.length ? '<span class="atk-tick mono">&hellip;</span>' : ''}</div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="${convBaseStep}">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="${convBaseStep}">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-warn">Step 3</span>
+        <span class="atk-stage-title">Test Convergents k/d One by One (Click Play to Animate)</span>
+      </div>
+      <div class="atk-stage-body">
+        Each candidate <span class="mono">(k, d)</span> is checked against <span class="mono">e&middot;d - 1 &equiv; 0 (mod k)</span> and quadratic factor test for <span class="mono">p, q</span>:
+        <div class="atk-table-wrap">
+          <table class="atk-conv-table">
+            <thead><tr><th>Step</th><th>k</th><th>Candidate d</th><th>Status</th></tr></thead>
+            <tbody>${rowHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="${finalStep}">&darr;</div>
+
+    <div class="atk-stage atk-success" data-atk-step="${finalStep}">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-ok">Recovered</span>
+        <span class="atk-stage-title">Private Exponent d &amp; Prime Factors (p, q) Exposed</span>
+      </div>
+      <div class="atk-branch-2">
+        <div class="atk-node atk-node-ok">
+          <div class="atk-node-label">Private Key d Match</div>
+          <div class="atk-node-val mono"><strong>True d:</strong> ${atkEsc(out.true_d)}<br/><strong>Recovered d:</strong> ${atkEsc(out.recovered_d)}</div>
+        </div>
+        <div class="atk-node atk-node-ok">
+          <div class="atk-node-label">Factored Modulus n = p &times; q</div>
+          <div class="atk-node-val mono"><strong>p (${atkEsc(v.recovered_p_bits || '?')}b):</strong> ${atkEsc(v.recovered_p_preview || 'N/A')}<br/><strong>q (${atkEsc(v.recovered_q_bits || '?')}b):</strong> ${atkEsc(v.recovered_q_preview || 'N/A')}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  return { html: atkShellHtml(out, targetId, finalStep, body), maxStep: finalStep, kind: 'wiener', convBaseStep: convBaseStep };
+}
+
+function renderFermatVisual(out, targetId) {
+  const v = out.visual || {};
+  const steps = v.steps !== undefined ? v.steps : out.steps;
+  const delta = v.delta_pq !== undefined ? v.delta_pq : out.delta_pq;
+
+  const body = `<div class="atk-flow">
+    <div class="atk-stage" data-atk-step="1">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 1</span>
+        <span class="atk-stage-title">Initialize Starting Point a = ceil(&radic;n)</span>
+      </div>
+      <div class="atk-stage-body">
+        For a ${atkEsc(out.n_bits || '?')}-bit modulus <span class="mono">n = ${atkEsc(v.n_preview || '')}</span>, Fermat's search begins immediately above <span class="mono">&radic;n</span>:
+        <div class="atk-eq-box mono">a<sub>0</sub> = ceil(&radic;n) = ${atkEsc(v.start_a_preview || '')} (${atkEsc(v.start_a_bits || '?')} bits)</div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="2">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="2">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-warn">Step 2</span>
+        <span class="atk-stage-title">Increment a &amp; Check if a<sup>2</sup> - n = b<sup>2</sup></span>
+      </div>
+      <div class="atk-stage-body">
+        Because <span class="mono">p</span> and <span class="mono">q</span> are dangerously close, it takes only <strong>${atkEsc(steps)} step${steps === 1 ? '' : 's'}</strong> to hit an exact square!
+        <div class="atk-timeline">
+          <span class="atk-tick mono">step 1: a<sub>0</sub></span>
+          ${steps > 2 ? `<span class="atk-tick mono">&hellip; ${atkEsc(steps - 2)} checks &hellip;</span>` : ''}
+          <span class="atk-tick atk-tick-hit mono">&#9989; step ${atkEsc(steps)}: a<sup>2</sup> - n = b<sup>2</sup> (b = ${atkEsc(v.b || '')})</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="3">&darr;</div>
+
+    <div class="atk-stage" data-atk-step="3">
+      <div class="atk-stage-head">
+        <span class="atk-badge">Step 3</span>
+        <span class="atk-stage-title">Difference-of-Squares Geometry: n = a<sup>2</sup> - b<sup>2</sup> = (a + b)(a - b)</span>
+      </div>
+      <div class="atk-fermat-grid">
+        <svg class="atk-fermat-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Difference of squares diagram">
+          <rect x="14" y="14" width="152" height="152" rx="10" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="2"/>
+          <rect x="116" y="14" width="50" height="50" rx="6" fill="var(--err-soft)" stroke="var(--err)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="64" y="102" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700" font-family="ui-monospace, monospace">n = a&#178; - b&#178;</text>
+          <text x="141" y="44" text-anchor="middle" fill="var(--err)" font-size="13" font-weight="700" font-family="ui-monospace, monospace">b&#178;</text>
+          <text x="90" y="177" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="ui-monospace, monospace">side = a</text>
+        </svg>
+        <div class="atk-stage-body">
+          Removing the tiny corner square <span class="mono">b<sup>2</sup></span> from <span class="mono">a<sup>2</sup></span> rearranges cleanly into a rectangle of width <strong>(a + b)</strong> and height <strong>(a - b)</strong>:
+          <div class="atk-eq-box mono" style="margin-top:8px;">
+            p = a + b &nbsp;|&nbsp; q = a - b &nbsp;|&nbsp; |p - q| = 2b
+          </div>
+          <div style="margin-top:8px; font-size:0.8rem;">
+            <span class="mono">final a:</span> ${atkEsc(v.final_a_preview || '')} &bull; <span class="mono">b:</span> ${atkEsc(v.b || '')} (${atkEsc(v.b_bits || 0)}-bit)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="atk-connector" data-atk-step="4">&darr;</div>
+
+    <div class="atk-stage atk-success" data-atk-step="4">
+      <div class="atk-stage-head">
+        <span class="atk-badge atk-badge-ok">Step 4 &bull; Factored</span>
+        <span class="atk-stage-title">Primes (p, q) Recovered &amp; Small |p - q| Delta</span>
+      </div>
+      <div class="atk-branch-2">
+        <div class="atk-node atk-node-ok">
+          <div class="atk-node-label">Recovered Prime Factors</div>
+          <div class="atk-node-val mono"><strong>p (${atkEsc(v.p_bits || '?')}b):</strong> ${atkEsc(v.p_preview || '')}<br/><strong>q (${atkEsc(v.q_bits || '?')}b):</strong> ${atkEsc(v.q_preview || '')}</div>
+        </div>
+        <div class="atk-node atk-node-err">
+          <div class="atk-node-label">Fatal Proximity |p - q|</div>
+          <div class="atk-node-val mono"><strong>|p - q| = ${atkEsc(delta)}</strong> (${atkEsc(v.delta_bits || '?')}-bit)<br/>Solved in <strong>${atkEsc(steps)}</strong> Fermat step${steps === 1 ? '' : 's'}!</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  return { html: atkShellHtml(out, targetId, 4, body), maxStep: 4, kind: 'fermat' };
+}
+
 async function runAttack(kind, targetId) {
+  atkStopTimer(targetId);
+  const div = document.getElementById(targetId);
+  div.innerHTML = `<div class="ed-subcard" style="font-size:0.86rem; color:var(--text-muted);">Running ${atkEsc(kind.replace('_', ' '))} exploit &amp; building visual trace...</div>`;
   const res = await fetch('/api/attack', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attack: kind }) });
   const out = await res.json();
-  const div = document.getElementById(targetId);
-  let html = `<div class="ed-subcard">
-    <div style="margin-bottom:8px;"><strong>${out.challenge}</strong> &nbsp; <span class="status-pill ${out.success ? 'status-ok' : 'status-err'}">${out.success ? 'EXPLOIT SUCCEEDED' : 'FAILED'}</span></div>
-    <div style="font-size:0.83rem; margin-bottom:10px; color:var(--text-muted);"><strong>Mitigation:</strong> ${out.mitigation}</div>`;
-  if (out.trace && out.trace.convergents_tested) {
-    html += `<p class="mono" style="font-size:0.8rem;"><strong>CF(e/n) Prefix:</strong> [${out.trace.continued_fraction_prefix.join(', ')} ...]<br/><strong>True d:</strong> ${out.true_d}<br/><strong>Recovered d:</strong> ${out.recovered_d}</p>
-      <table class="c-table"><tr><th>Step</th><th>k</th><th>Candidate d</th><th>Status</th></tr>`;
-    out.trace.convergents_tested.forEach(r => { html += `<tr><td>${r.step}</td><td class="mono">${r.k}</td><td class="mono">${r.d_cand}</td><td>${r.status}</td></tr>`; });
-    html += `</table>`;
-  } else html += `<pre class="c-pre mono">${JSON.stringify(out, null, 2)}</pre>`;
-  div.innerHTML = html + `</div>`;
+
+  let rendered;
+  if (kind === 'common_modulus') rendered = renderCommonModulusVisual(out, targetId);
+  else if (kind === 'small_exponent') rendered = renderSmallExponentVisual(out, targetId);
+  else if (kind === 'hastad') rendered = renderHastadVisual(out, targetId);
+  else if (kind === 'wiener') rendered = renderWienerVisual(out, targetId);
+  else if (kind === 'fermat') rendered = renderFermatVisual(out, targetId);
+  else {
+    div.innerHTML = `<div class="ed-subcard">${atkRawJsonHtml(out)}</div>`;
+    return;
+  }
+
+  div.innerHTML = rendered.html;
+  atkState[targetId] = {
+    step: 1,
+    maxStep: rendered.maxStep,
+    timer: null,
+    kind: rendered.kind,
+    convBaseStep: rendered.convBaseStep || 3,
+  };
+  atkApplyStep(targetId, rendered.maxStep);
 }
 
 /* --- AUDITOR --- */
@@ -1427,62 +2221,159 @@ class VaultHandler(BaseHTTPRequestHandler):
             })
 
         elif self.path == "/api/attack":
+            def _preview_int(val: int, head: int = 10, tail: int = 6) -> str:
+                s = str(val)
+                if len(s) <= head + tail + 3:
+                    return s
+                return s[:head] + "..." + s[-tail:]
+
             kind = req.get("attack")
             if kind == "common_modulus":
                 d = setup_common_modulus_example(b"Confidential Leak #1", key_bits=512)
                 rec, trace = common_modulus_attack_with_trace(d["n"], d["e1"], d["e2"], d["c1"], d["c2"])
+                m_int = int.from_bytes(d["original_message"], "big")
                 self._send_json({
                     "challenge": "Challenge 1 — Common Modulus Attack",
                     "original_message": d["original_message"].decode(),
                     "recovered_message": rec.decode(),
                     "trace": trace,
+                    "visual": {
+                        "n_bits": d["n"].bit_length(),
+                        "n_preview": _preview_int(d["n"]),
+                        "m_bits": m_int.bit_length(),
+                        "m_int_preview": _preview_int(m_int),
+                        "e1": d["e1"],
+                        "e2": d["e2"],
+                        "c1_preview": _preview_int(d["c1"]),
+                        "c2_preview": _preview_int(d["c2"]),
+                        "bezout_a": trace["bezout_a"],
+                        "bezout_b": trace["bezout_b"],
+                        "negative_var": "a" if trace["bezout_a"] < 0 else "b",
+                        "inverted_term": "C1^-1 mod n" if trace["bezout_a"] < 0 else "C2^-1 mod n",
+                        "equation_check": trace["bezout_a"] * d["e1"] + trace["bezout_b"] * d["e2"],
+                    },
                     "mitigation": "Never share a modulus n across users; generate independent (p, q) per keypair and use OAEP padding.",
                     "success": rec == d["original_message"],
                 })
             elif kind == "small_exponent":
                 d = setup_small_exponent_example(b"TopSecret", key_bits=1024, e=3)
                 rec = small_exponent_attack(d["c"], d["e"])
+                m_int = int.from_bytes(d["original_message"], "big")
+                m_cubed = m_int ** d["e"]
+                n_bits = d["n"].bit_length()
                 self._send_json({
                     "challenge": "Challenge 2A — Small Public Exponent (M^3 < n)",
                     "e": d["e"],
-                    "n_bits": d["n"].bit_length(),
+                    "n_bits": n_bits,
                     "original_message": d["original_message"].decode(),
                     "recovered_message": rec.decode(),
+                    "visual": {
+                        "m_bits": m_int.bit_length(),
+                        "m_cubed_bits": m_cubed.bit_length(),
+                        "n_bits": n_bits,
+                        "m_int_preview": _preview_int(m_int),
+                        "m_cubed_preview": _preview_int(m_cubed),
+                        "c_preview": _preview_int(d["c"]),
+                        "n_preview": _preview_int(d["n"]),
+                        "wraps_around": m_cubed >= d["n"],
+                        "ratio_pct": round(min(100.0, (m_cubed.bit_length() / max(1, n_bits)) * 100.0), 1),
+                    },
                     "mitigation": "Use randomized OAEP padding so M_padded^e >> n, and use e = 65537.",
                     "success": rec == d["original_message"],
                 })
             elif kind == "hastad":
                 d = setup_hastad_broadcast_example(key_bits=512, e=3)
                 rec, trace = hastad_broadcast_attack_with_trace(d["moduli"], d["ciphertexts"], d["e"])
+                m_int = int.from_bytes(d["original_message"], "big")
+                m_cubed = m_int ** d["e"]
+                n_prod = d["moduli"][0] * d["moduli"][1] * d["moduli"][2]
                 self._send_json({
                     "challenge": "Challenge 2B — Hastad Broadcast Attack (CRT + e=3)",
                     "m_cubed_exceeds_single_n": d["m_cubed_exceeds_n1"],
                     "original_message": d["original_message"].decode(),
                     "recovered_message": rec.decode(),
                     "trace": trace,
+                    "visual": {
+                        "e": d["e"],
+                        "m_bits": m_int.bit_length(),
+                        "m_cubed_bits": m_cubed.bit_length(),
+                        "n_prod_bits": n_prod.bit_length(),
+                        "m_cubed_preview": _preview_int(m_cubed),
+                        "recipients": [
+                            {
+                                "id": i + 1,
+                                "n_bits": d["moduli"][i].bit_length(),
+                                "n_preview": _preview_int(d["moduli"][i]),
+                                "c_preview": _preview_int(d["ciphertexts"][i]),
+                                "exceeds": m_cubed > d["moduli"][i],
+                            }
+                            for i in range(3)
+                        ],
+                    },
                     "mitigation": "Apply randomized OAEP padding per recipient so ciphertexts do not share the same underlying M^3.",
                     "success": rec == d["original_message"],
                 })
             elif kind == "wiener":
                 d = setup_wiener_example(key_bits=512)
                 res, trace = wiener_attack_with_trace(d["e"], d["n"])
+                n_fourth = math.isqrt(math.isqrt(d["n"]))
+                wiener_bound = n_fourth // 3
+                match_step = next(
+                    (s["step"] for s in trace["convergents_tested"] if "MATCH!" in s["status"]),
+                    None,
+                )
                 self._send_json({
                     "challenge": "Challenge 3 — Wiener's Attack (Small Private Exponent d)",
                     "true_d": str(d["true_d"]),
                     "recovered_d": str(res[0]) if res else None,
                     "trace": trace,
+                    "visual": {
+                        "n_bits": d["n"].bit_length(),
+                        "e_preview": _preview_int(d["e"]),
+                        "n_preview": _preview_int(d["n"]),
+                        "d_bits": d["true_d"].bit_length(),
+                        "wiener_bound_bits": wiener_bound.bit_length(),
+                        "wiener_bound_preview": _preview_int(wiener_bound),
+                        "recovered_p_preview": _preview_int(res[1]) if res else None,
+                        "recovered_q_preview": _preview_int(res[2]) if res else None,
+                        "recovered_p_bits": res[1].bit_length() if res else None,
+                        "recovered_q_bits": res[2].bit_length() if res else None,
+                        "match_step": match_step,
+                    },
                     "mitigation": "Choose e = 65537 first so d is large, and use CRT for fast decryption instead of shrinking d.",
                     "success": res is not None and res[0] == d["true_d"],
                 })
             elif kind == "fermat":
                 d = setup_fermat_example(key_bits=512, max_offset=4096)
                 factors, trace = fermat_factorization_attack_with_trace(d["n"])
+                start_a = math.isqrt(d["n"])
+                if start_a * start_a < d["n"]:
+                    start_a += 1
+                steps_count = trace.get("steps", 1)
+                final_a = start_a + steps_count - 1 if factors else start_a
+                b_val = trace.get("b", 0)
                 self._send_json({
                     "challenge": "Challenge 4 — Fermat Factorization Attack (Close Primes)",
                     "n_bits": d["n"].bit_length(),
                     "delta_pq": d["delta_pq"],
                     "steps": trace.get("steps"),
                     "trace": trace,
+                    "visual": {
+                        "n_preview": _preview_int(d["n"]),
+                        "start_a_preview": _preview_int(start_a),
+                        "final_a_preview": _preview_int(final_a),
+                        "start_a_bits": trace.get("start_a_bits", start_a.bit_length()),
+                        "final_a_bits": trace.get("final_a_bits", final_a.bit_length()),
+                        "b": str(b_val),
+                        "b_bits": b_val.bit_length() if isinstance(b_val, int) else 0,
+                        "p_preview": _preview_int(factors[0]) if factors else None,
+                        "q_preview": _preview_int(factors[1]) if factors else None,
+                        "p_bits": factors[0].bit_length() if factors else None,
+                        "q_bits": factors[1].bit_length() if factors else None,
+                        "delta_pq": d["delta_pq"],
+                        "delta_bits": d["delta_pq"].bit_length(),
+                        "steps": steps_count,
+                    },
                     "mitigation": "Generate p and q independently so |p - q| > 2 * n^(1/4).",
                     "success": factors is not None and set(factors) == {d["true_p"], d["true_q"]},
                 })
